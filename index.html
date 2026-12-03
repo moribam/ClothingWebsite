@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNAMED</title>
+<meta name="description" content="Prototype streetwear store: heavy, rugged workwear for the street.">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Drop 04 is out now</span><span>Free shipping on orders over ₱ 0,000</span><span>30-day returns</span><span>Small runs, once they're gone they're gone</span>
+    <span>Drop 04 is out now</span><span>Free shipping on orders over ₱ 0,000</span><span>30-day returns</span><span>Small runs, once they're gone they're gone</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <nav class="main-nav" aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#story">About</a>
+      <a href="#join">Newsletter</a>
+    </nav>
+    <a class="logo" href="#top">UNAMED</a>
+    <button class="bag-btn" type="button" aria-label="Bag, 0 items">Bag (<span id="bag-count">0</span>)</button>
+  </div>
+</header>
+
+<main id="top">
+
+    <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Workwear for the street.</h1>
+      <div>
+        <p class="hero-sub">Chore jackets and denim. Cut loose, sewn twice and made in small runs.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#shop">Shop the drop</a>
+          <a class="btn ghost" href="#story">About us</a>
+        </div>
+      </div>
+    </div>
+        <div class="panel photo">
+      <img src="images/chore-jacket-dark-indigo.jpg" alt="Chore jacket in dark indigo denim">
+    </div>
+  </section>
+
+    <section class="wrap cats" aria-label="Shop by category">
+    <div class="cat-row">
+      <a class="cat" href="#shop" data-go="jackets">
+        <div class="panel photo"><img src="images/chore-jacket-army-green.jpg" alt=""></div>
+        <div class="cat-label"><h3>Jackets</h3><p>Chore jackets in three colors</p></div>
+      </a>
+      <a class="cat" href="#shop" data-go="jeans">
+        <div class="panel photo"><img src="images/jeans-straight-wide-leg.jpg" alt=""></div>
+        <div class="cat-label"><h3>Jeans</h3><p>Boot cut, baggy and straight</p></div>
+      </a>
+    </div>
+  </section>
+
+    <section class="shop" id="shop" aria-labelledby="shop-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="shop-title">Drop 04</h2>
+                <div class="tabs" role="group" aria-label="Filter products">
+          <button class="tab" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="tab" type="button" data-filter="jackets" aria-pressed="false">Jackets</button>
+          <button class="tab" type="button" data-filter="jeans" aria-pressed="false">Jeans</button>
+        </div>
+      </div>
+            <ul class="product-grid" id="product-grid"></ul>
+    </div>
+  </section>
+
+    <section class="wrap story" id="story" aria-labelledby="story-title">
+    <div class="story-grid">
+      <h2 id="story-title">Made heavy. Made to be worn hard.</h2>
+      <div class="facts">
+        <div class="fact"><h3>Heavy fabric</h3><p>Thick denim and canvas that soften with wear instead of wearing out.</p></div>
+        <div class="fact"><h3>Double stitching</h3><p>Pockets, knees and shoulders are sewn twice where the strain is.</p></div>
+        <div class="fact"><h3>Washed first</h3><p>Pre-washed before shipping, so the size you order is the size you keep.</p></div>
+      </div>
+    </div>
+  </section>
+
+    <section class="signup" id="join" aria-labelledby="join-title">
+    <div class="wrap signup-grid">
+      <div>
+        <h2 id="join-title">Get the next drop first.</h2>
+        <p>Runs are small. Join the list and hear about it before it sells out.</p>
+      </div>
+      <form class="signup-form" id="signup-form" novalidate>
+        <label class="visually-hidden" for="email">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+        <button class="btn" type="submit">Join the list</button>
+        <p class="form-note" id="form-note" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <div><h3>Shop</h3><ul><li><a href="#shop">Jackets</a></li><li><a href="#shop">Jeans</a></li></ul></div>
+      <div><h3>Help</h3><ul><li><a href="#top">Shipping</a></li><li><a href="#top">Returns</a></li><li><a href="#top">Size guide</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="#story">About</a></li><li><a href="#top">Contact</a></li></ul></div>
+    </div>
+    <p class="footer-small">&copy; <span id="year">2026</span> UNAMED. Prototype only: nothing here is for sale.</p>
+    <div class="big-mark" aria-hidden="true">UNAMED</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
