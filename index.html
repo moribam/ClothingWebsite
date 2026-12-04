@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UNAMED</title>
-<meta name="description" content="Prototype streetwear store: heavy, rugged workwear for the street.">
+<title>cur8d</title>
+<meta name="description" content="cur8d denims, est. 2026. Heavy, rugged workwear for the street.">
 
 <link rel="stylesheet" href="style.css">
 </head>
@@ -25,7 +25,7 @@
       <a href="#story">About</a>
       <a href="#join">Newsletter</a>
     </nav>
-    <a class="logo" href="#top">UNAMED</a>
+    <a class="logo" href="#top"><img src="images/cur8d-logo-header.png" alt="cur8d"></a>
     <button class="bag-btn" type="button" aria-label="Bag, 0 items">Bag (<span id="bag-count">0</span>)</button>
   </div>
 </header>
@@ -43,8 +43,26 @@
         </div>
       </div>
     </div>
-        <div class="panel photo">
-      <img src="images/chore-jacket-dark-indigo.jpg" alt="Chore jacket in dark indigo denim">
+        <div class="hero-slider" role="region" aria-roledescription="carousel" aria-label="cur8d logo and chore jacket">
+      <div class="slides" id="hero-slides" tabindex="0">
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
+          <img src="images/cur8d-logo-hero.jpg" alt="cur8d denims, established 2026" draggable="false">
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 2">
+          <img src="images/chore-jacket-dark-indigo.jpg" alt="Chore jacket in dark indigo denim" draggable="false">
+        </div>
+      </div>
+      <button class="slider-btn prev" id="hero-prev" type="button" aria-label="Previous slide">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      </button>
+      <button class="slider-btn next" id="hero-next" type="button" aria-label="Next slide">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+      </button>
+      <span class="swipe-hint" id="swipe-hint">Swipe</span>
+      <div class="dots">
+        <button class="dot" type="button" aria-label="Show logo" aria-current="true"></button>
+        <button class="dot" type="button" aria-label="Show jacket" aria-current="false"></button>
+      </div>
     </div>
   </section>
 
@@ -110,8 +128,8 @@
       <div><h3>Help</h3><ul><li><a href="#top">Shipping</a></li><li><a href="#top">Returns</a></li><li><a href="#top">Size guide</a></li></ul></div>
       <div><h3>Company</h3><ul><li><a href="#story">About</a></li><li><a href="#top">Contact</a></li></ul></div>
     </div>
-    <p class="footer-small">&copy; <span id="year">2026</span> UNAMED. Prototype only: nothing here is for sale.</p>
-    <div class="big-mark" aria-hidden="true">UNAMED</div>
+    <p class="footer-small">&copy; <span id="year">2026</span> cur8d denims. Prototype only: nothing here is for sale.</p>
+    <div class="big-mark" aria-hidden="true">cur8d</div>
   </div>
 </footer>
 
