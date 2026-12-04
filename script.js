@@ -110,3 +110,70 @@ document.getElementById('signup-form').addEventListener('submit', event => {
 
 document.getElementById('year').textContent = new Date().getFullYear();
 renderProducts();
+
+const slides   = document.getElementById('hero-slides');
+const prevBtn  = document.getElementById('hero-prev');
+const nextBtn  = document.getElementById('hero-next');
+const hint     = document.getElementById('swipe-hint');
+const dots     = document.querySelectorAll('.dot');
+const slideCount = dots.length;
+
+function currentSlide() {
+  return Math.round(slides.scrollLeft / slides.clientWidth);
+}
+
+function goTo(index) {
+  const i = Math.max(0, Math.min(slideCount - 1, index));
+  slides.scrollTo({ left: i * slides.clientWidth });
+}
+
+function updateSlider() {
+  const i = currentSlide();
+  dots.forEach((d, k) => d.setAttribute('aria-current', k === i));
+  prevBtn.disabled = i === 0;
+  nextBtn.disabled = i === slideCount - 1;
+  if (i > 0) hint.classList.add('hidden');
+}
+
+slides.addEventListener('scroll', updateSlider, { passive: true });
+prevBtn.addEventListener('click', () => goTo(currentSlide() - 1));
+nextBtn.addEventListener('click', () => goTo(currentSlide() + 1));
+dots.forEach((d, k) => d.addEventListener('click', () => goTo(k)));
+
+slides.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft')  { event.preventDefault(); goTo(currentSlide() - 1); }
+  if (event.key === 'ArrowRight') { event.preventDefault(); goTo(currentSlide() + 1); }
+});
+
+let dragStartX = 0;
+let dragStartScroll = 0;
+let dragging = false;
+
+slides.addEventListener('pointerdown', event => {
+  if (event.pointerType !== 'mouse') return;
+  dragging = true;
+  dragStartX = event.clientX;
+  dragStartScroll = slides.scrollLeft;
+  slides.classList.add('dragging');
+  slides.setPointerCapture(event.pointerId);
+});
+
+slides.addEventListener('pointermove', event => {
+  if (!dragging) return;
+  slides.scrollLeft = dragStartScroll - (event.clientX - dragStartX);
+});
+
+function endDrag(event) {
+  if (!dragging) return;
+  dragging = false;
+  slides.classList.remove('dragging');
+  const moved = event.clientX - dragStartX;
+  const start = Math.round(dragStartScroll / slides.clientWidth);
+  if (Math.abs(moved) > 50) goTo(start + (moved < 0 ? 1 : -1));
+  else goTo(start);
+}
+
+slides.addEventListener('pointerup', endDrag);
+slides.addEventListener('pointercancel', endDrag);
+window.addEventListener('resize', () => goTo(currentSlide()));
+updateSlider();
